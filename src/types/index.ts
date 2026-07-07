@@ -60,6 +60,7 @@ export interface Hero {
   secondaryCta: { label: string; href: string };
   stats: HeroStat[];
   trustBadges: TrustBadge[];
+  photo?: string;
 }
 
 export interface Service {
@@ -149,6 +150,22 @@ export interface FAQItem {
   answer: string;
 }
 
+export interface Founder {
+  name: string;
+  nameAr: string;
+  title: string;
+  titleAr: string;
+  photo: string;
+  credentials: string;
+  credentialsAr: string;
+  since: string;
+  sinceAr: string;
+  motto: string;
+  mottoTranslation: string;
+  bio: string;
+  bioAr: string;
+}
+
 export interface Certification {
   name: string;
   icon: string;
@@ -189,6 +206,7 @@ export interface SiteConfig {
   testimonials: Testimonial[];
   stats: StatItem[];
   team: TeamMember[];
+  founder: Founder;
   serviceAreas: ServiceArea;
   insurance: string[];
   faq: FAQItem[];

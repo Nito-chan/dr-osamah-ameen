@@ -18,7 +18,7 @@ export function About() {
             className="relative"
           >
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[var(--border)] shadow-md">
-              <Image src="/images/about-clinic.jpg" alt="Bright Smile Dentary clinic interior" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
+              <Image src="/images/about-clinic.jpg" alt="Al Ameen Dental Clinic interior" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
             </div>
             <div className="absolute -bottom-4 -right-4 bg-[var(--bg-card)] rounded-2xl border border-[var(--border)] shadow-lg p-4 md:p-5 max-w-[180px]">
               <div className="text-2xl font-bold accent-gradient-text">Est. 2009</div>
@@ -39,7 +39,7 @@ export function About() {
               align="left"
             />
             <p className="text-base text-[var(--text-secondary)] leading-relaxed mb-4">
-              Bright Smile Dentary was founded on a simple belief: that great dental care should never feel intimidating. For over 15 years, we have blended clinical excellence with genuine human warmth to create an experience unlike any other.
+              Al Ameen Dental Clinic was founded on a simple belief: that great dental care should never feel intimidating. Dr. Osamah blends clinical excellence with genuine human warmth to create an experience unlike any other.
             </p>
             <p className="text-base text-[var(--text-secondary)] leading-relaxed mb-6">
               Our team of board-certified specialists uses cutting-edge technology while keeping compassion at the core of every treatment. From your very first appointment, you will feel the difference.

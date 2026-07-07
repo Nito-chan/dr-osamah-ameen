@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
+import { Inter, JetBrains_Mono, Noto_Naskh_Arabic } from "next/font/google";
+import "@fontsource/dm-serif-display";
 import "./globals.css";
 import config from "../../config/site-config.json";
 
@@ -9,16 +11,15 @@ const inter = Inter({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-display",
-  weight: "400",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
+const notoNaskhArabic = Noto_Naskh_Arabic({
+  variable: "--font-arabic",
+  subsets: ["arabic"],
   display: "swap",
 });
 
@@ -47,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${notoNaskhArabic.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -65,29 +66,17 @@ export default function RootLayout({
               "priceRange": "$$",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": config.site.address.split(",")[0],
-                "addressLocality": "New York",
-                "addressRegion": "NY",
-                "postalCode": "10016",
-                "addressCountry": "US",
+                "addressLocality": "Aden",
+                "addressCountry": "YE",
               },
               "openingHoursSpecification": [
-                { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00" },
-                { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "15:00" },
+                { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "21:00" },
               ],
-              "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.9",
-                "reviewCount": "327",
-                "bestRating": "5",
-              },
               "medicalSpecialty": "Dentistry",
             }),
           }}
         />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
+        <Script id="theme-init" strategy="beforeInteractive">{`
               (function() {
                 try {
                   var theme = localStorage.getItem('theme');
@@ -96,9 +85,7 @@ export default function RootLayout({
                   }
                 } catch(e) {}
               })();
-            `,
-          }}
-        />
+            `}</Script>
       </head>
       <body className="min-h-full flex flex-col font-body">
         <a

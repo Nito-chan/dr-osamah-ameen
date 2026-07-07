@@ -51,11 +51,12 @@ export function Navbar({ nav, site }: NavbarProps) {
           <div className="flex items-center justify-between h-16 md:h-20">
             <a href="#hero" className="flex items-center gap-2.5 group">
               <div className="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center text-white font-bold text-sm group-hover:scale-105 transition-transform duration-200">
-                BS
+                AA
               </div>
               <span className="text-base font-bold text-[var(--text)] hidden sm:block">
                 {site.shortName}
               </span>
+              <span className="hidden md:inline text-[10px] font-arabic text-[var(--accent)] opacity-50 italic leading-none ml-1">العزم منا</span>
             </a>
 
             <ul className="hidden lg:flex items-center gap-1">

@@ -7,6 +7,7 @@ import { About } from '@/components/sections/About';
 const Services = dynamic(() => import('@/components/sections/Services').then(m => ({ default: m.Services })));
 const WhyChooseUs = dynamic(() => import('@/components/sections/WhyChooseUs').then(m => ({ default: m.WhyChooseUs })));
 const BeforeAfter = dynamic(() => import('@/components/sections/BeforeAfter').then(m => ({ default: m.BeforeAfter })));
+const FounderSection = dynamic(() => import('@/components/sections/Founder').then(m => ({ default: m.Founder })));
 const Team = dynamic(() => import('@/components/sections/Team').then(m => ({ default: m.Team })));
 const Gallery = dynamic(() => import('@/components/sections/Gallery').then(m => ({ default: m.Gallery })));
 const Testimonials = dynamic(() => import('@/components/sections/Testimonials').then(m => ({ default: m.Testimonials })));
@@ -24,7 +25,7 @@ const FloatingActions = dynamic(() => import('@/components/layout/FloatingAction
 import config from '../../config/site-config.json';
 
 export default function Home() {
-  const { site, nav, hero, services, beforeAfter, whyChooseUs, process, pricing, testimonials, stats, team, gallery, insurance, faq, certifications, footer } = config;
+  const { site, nav, hero, services, beforeAfter, whyChooseUs, process, pricing, testimonials, stats, founder, team, gallery, insurance, faq, certifications, footer } = config;
 
   return (
     <ThemeProvider>
@@ -35,6 +36,7 @@ export default function Home() {
       <WhyChooseUs items={whyChooseUs} />
       <BeforeAfter items={beforeAfter} />
       <About />
+      <FounderSection founder={founder} phone={site.phone} />
       <Stats items={stats} />
       <Team items={team} />
       <Gallery items={gallery} />
@@ -45,7 +47,7 @@ export default function Home() {
       <EmergencyBanner phone={site.phone} />
       <BookingForm phone={site.phone} />
       <FinalCTA phone={site.phone} />
-      <Footer footer={footer} site={site} />
+      <Footer footer={footer} site={site} insurance={insurance} />
       <FloatingActions site={site} />
     </ThemeProvider>
   );

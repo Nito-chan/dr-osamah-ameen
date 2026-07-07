@@ -8,17 +8,23 @@ interface SectionHeadingProps {
   subtitle?: string;
   align?: 'center' | 'left';
   className?: string;
+  divider?: boolean;
 }
 
-export function SectionHeading({ label, title, subtitle, align = 'center', className = '' }: SectionHeadingProps) {
+export function SectionHeading({ label, title, subtitle, align = 'center', className = '', divider = false }: SectionHeadingProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className={`mb-10 md:mb-14 ${align === 'center' ? 'text-center' : 'text-left'} ${className}`}
     >
+      {divider && (
+        <div className="divider-rule mb-6">
+          <span>العزم منا</span>
+        </div>
+      )}
       {label && (
         <span className="inline-block text-xs font-semibold uppercase tracking-[0.15em] text-[var(--accent)] mb-4">
           {label}

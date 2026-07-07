@@ -15,19 +15,20 @@ const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.2 },
+    transition: { staggerChildren: 0.08, delayChildren: 0.15 },
   },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
+  const easePremium = [0.16, 1, 0.3, 1] as const;
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: easePremium } },
+  };
 
 export function Hero({ hero }: HeroProps) {
   return (
     <section id="hero" className="relative min-h-screen flex items-center overflow-hidden pt-24">
-      <div className="absolute inset-0 bg-gradient-to-br from-[var(--accent)]/5 via-transparent to-[var(--accent-dark)]/5" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[var(--accent-secondary)]/8 via-transparent to-[var(--accent)]/8" />
       <div className="absolute top-20 right-0 w-[600px] h-[600px] rounded-full bg-[var(--accent)]/5 blur-3xl" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[var(--accent-dark)]/5 blur-3xl" />
 
@@ -50,6 +51,13 @@ export function Hero({ hero }: HeroProps) {
             <motion.p variants={itemVariants} className="text-lg md:text-xl text-[var(--text-secondary)] leading-relaxed mb-8 max-w-lg">
               {hero.description}
             </motion.p>
+
+            <motion.div variants={itemVariants} className="mb-8 px-4 py-3 rounded-xl bg-[var(--accent)]/5 border border-[var(--accent)]/10 inline-block">
+              <p className="text-lg font-arabic text-[var(--accent-dark)] dark:text-[var(--accent)]" dir="rtl">
+                العزم منا والتوفيق من الله
+              </p>
+              <p className="text-xs text-[var(--text-muted)] mt-0.5">— Our determination, God's grace</p>
+            </motion.div>
 
             <motion.div variants={itemVariants} className="flex flex-wrap gap-4 mb-12">
               <Button href={hero.primaryCta.href} size="lg" variant="primary">
@@ -78,11 +86,11 @@ export function Hero({ hero }: HeroProps) {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="relative"
+            transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="relative motto-watermark"
           >
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[var(--border)] shadow-xl">
-              <Image src="/images/hero.jpg" alt="Bright Smile Dentary dental clinic interior" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" priority />
+              <Image src={hero.photo || "/images/team/dr-osamah.png"} alt="Dr. Osamah Ameen Ali — Al Ameen Dental Clinic" fill className="object-cover" style={{ objectPosition: 'center 30%' }} sizes="(max-width: 1024px) 100vw, 50vw" priority />
             </div>
           </motion.div>
         </div>
@@ -91,7 +99,7 @@ export function Hero({ hero }: HeroProps) {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
+          transition={{ duration: 0.4, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 md:mt-16 p-6 md:p-8 rounded-2xl bg-[var(--bg-card)] border border-[var(--border)] shadow-sm card-hover"
         >
           {hero.stats.map((stat) => (

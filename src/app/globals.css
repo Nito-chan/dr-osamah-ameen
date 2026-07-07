@@ -1,59 +1,91 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #F7F5F0;
-  --color-bg-alt: #EDE9E3;
+  --color-bg: #F7F4F0;
+  --color-bg-alt: #F0EBE3;
   --color-bg-card: #FFFFFF;
-  --color-text: #2B2825;
-  --color-text-secondary: #7D7670;
-  --color-text-muted: #B0A9A2;
-  --color-accent: #C9975E;
-  --color-accent-light: #E8D5C0;
-  --color-accent-dark: #A67A4A;
-  --color-surface: #F0EDE8;
-  --color-border: #E5E0D9;
-  --color-border-light: #EFEBE5;
+  --color-text: #1A2D3A;
+  --color-text-secondary: #5C6B7A;
+  --color-text-muted: #8D99A3;
+  --color-accent: #C26A4A;
+  --color-accent-light: #E8C4B8;
+  --color-accent-dark: #A8553A;
+  --color-accent-secondary: #1A2D3A;
+  --color-surface: #F0EBE3;
+  --color-border: #E0D8CE;
+  --color-border-light: #EDE8E0;
+  --color-success: #3A7D5C;
+  --color-warning: #C9975E;
   --color-danger: #C94A4A;
 
-  --font-display: "Instrument Serif", Georgia, serif;
+  --font-display: "DM Serif Display", Georgia, serif;
   --font-body: Inter, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Geist Mono", monospace;
+  --font-arabic: "Noto Naskh Arabic", serif;
 }
 
 :root {
-  --bg: #F7F5F0;
-  --bg-alt: #EDE9E3;
+  --bg: #F7F4F0;
+  --bg-alt: #F0EBE3;
   --bg-card: #FFFFFF;
-  --bg-surface: #F0EDE8;
-  --text: #2B2825;
-  --text-secondary: #7D7670;
-  --text-muted: #B0A9A2;
-  --accent: #C9975E;
-  --accent-light: #E8D5C0;
-  --accent-dark: #A67A4A;
-  --accent-glow: rgba(201, 151, 94, 0.15);
-  --border: #E5E0D9;
-  --border-light: #EFEBE5;
-  --border-hover: #C9975E;
+  --bg-surface: #F0EBE3;
+  --text: #1A2D3A;
+  --text-secondary: #5C6B7A;
+  --text-muted: #8D99A3;
+  --accent: #C26A4A;
+  --accent-light: #E8C4B8;
+  --accent-dark: #A8553A;
+  --accent-secondary: #1A2D3A;
+  --accent-glow: rgba(194, 106, 74, 0.15);
+  --border: #E0D8CE;
+  --border-light: #EDE8E0;
+  --border-hover: #C26A4A;
+  --success: #3A7D5C;
+  --warning: #C9975E;
   --danger: #C94A4A;
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 200ms;
+  --duration-med: 400ms;
+  --duration-slow: 600ms;
+
+  --text-display: 4.5rem;
+  --text-h1: 3rem;
+  --text-h2: 2.25rem;
+  --text-h3: 1.75rem;
+  --text-h4: 1.25rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+
+  --leading-display: 1.05;
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-relaxed: 1.6;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.08em;
 }
 
 .dark {
-  --bg: #171514;
-  --bg-alt: #1F1C1A;
-  --bg-card: #2A2624;
-  --bg-surface: #221F1D;
+  --bg: #0F1A24;
+  --bg-alt: #16222E;
+  --bg-card: #1C2A36;
+  --bg-surface: #182531;
   --text: #F0EDE8;
-  --text-secondary: #A69F98;
-  --text-muted: #7D7670;
-  --accent: #D4A76A;
-  --accent-light: #3A322A;
-  --accent-dark: #B89260;
-  --accent-glow: rgba(212, 167, 106, 0.12);
-  --border: #36312E;
-  --border-light: #2A2624;
-  --border-hover: #D4A76A;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  --accent: #D4815C;
+  --accent-light: #2A1E1A;
+  --accent-dark: #C26A4A;
+  --accent-secondary: #F0EDE8;
+  --accent-glow: rgba(212, 129, 92, 0.12);
+  --border: #2A3A46;
+  --border-light: #1F2F3A;
+  --border-hover: #D4815C;
   --danger: #E06060;
 }
 
@@ -65,13 +97,9 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: Inter, system-ui, sans-serif;
+  font-size: var(--text-body);
+  line-height: var(--leading-relaxed);
   transition: background var(--transition), color var(--transition);
-}
-
-h1, h2, h3, h4, h5 {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.02em;
 }
 
 .section-padding {
@@ -196,6 +224,16 @@ h1, h2, h3, h4, h5 {
   100% { transform: translateX(-33.333%); }
 }
 
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -207,4 +245,58 @@ h1, h2, h3, h4, h5 {
 
 .safe-area-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.motto-watermark {
+  position: relative;
+}
+
+.motto-watermark::before {
+  content: "العزم منا والتوفيق من الله";
+  position: absolute;
+  font-family: "Noto Naskh Arabic", serif;
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 700;
+  color: var(--accent);
+  opacity: 0.04;
+  pointer-events: none;
+  line-height: 1;
+  z-index: 0;
+  bottom: -1rem;
+  right: -1rem;
+  direction: rtl;
+  unicode-bidi: embed;
+}
+
+.divider-rule {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.divider-rule::before,
+.divider-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.25;
+}
+
+.divider-rule span {
+  font-size: var(--text-caption);
+  color: var(--accent);
+  font-family: "Noto Naskh Arabic", serif;
+  white-space: nowrap;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+  .motto-watermark::before {
+    bottom: -2rem;
+    right: -2rem;
+  }
 }
